@@ -181,6 +181,13 @@ These are configured as Copilot **agents / sub‑agents**.
 - Checks changes against acceptance criteria, security and reliability guidelines.
 - Suggests concrete improvements, alternative designs, and missing tests.
 
+### 🧪 E2E Engineer
+- Focus: **end-to-end testing with Playwright**.
+- Creates comprehensive, reliable test suites for critical user journeys.
+- Uses Page Object Model, proper fixtures, and accessibility-first locators.
+- Integrates with Playwright MCP for real-time test debugging and validation.
+- Follows testing pyramid principles - E2E for critical paths, not unit-level validation.
+
 Each agent is designed to be used together with the workflow prompts below.
 
 ---
@@ -221,7 +228,12 @@ All commands work with either a **Jira ID** or a **plain‑text description**.
 - Reviews the final implementation against the plan and requirements.
 - Highlights security, reliability, performance, and maintainability concerns.
 - Outputs: structured review with clear “pass/blockers/suggestions”.
-
+### `/e2e <JIRA_ID | description>`
+- Creates comprehensive **end-to-end tests** for the feature using Playwright.
+- Analyzes the application, designs test scenarios, and implements Page Objects.
+- Uses **Playwright MCP** for real-time interaction and test verification.
+- Follows BDD-style scenarios with proper Arrange-Act-Assert structure.
+- Outputs: Page Objects, test files, fixtures, and execution report.
 ---
 
 ## 🧩 Installation in VS Code
