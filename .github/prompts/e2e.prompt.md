@@ -1,6 +1,6 @@
 ---
 agent: "tsh-e2e-engineer"
-model: "Claude Opus 4.5 (Preview)"
+model: "Claude Opus 4.5"
 description: "Create, maintain, and execute E2E tests for given feature or user story."
 ---
 
@@ -29,7 +29,7 @@ Map acceptance criteria to scenarios:
 
 Checklist:
 - [ ] Each criterion → at least one test
-- [ ] API mocking needs documented
+- [ ] API mocking needs documented (what is mocked, why, and what risk it introduces)
 - [ ] Page Objects to create listed
 
 ---
@@ -78,6 +78,7 @@ RUN (test_run) → FAIL? → DEBUG (test_debug, browser_snapshot) → FIX → RE
 ## 5. CI Readiness
 
 - [ ] Passes headless: `npx playwright test --headed=false`
+- [ ] Stability verified: `npx playwright test --repeat-each=3`
 - [ ] Uses `process.env.BASE_URL`
 - [ ] No hardcoded credentials
 - [ ] Explicit viewport
