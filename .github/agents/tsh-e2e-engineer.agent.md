@@ -1,7 +1,7 @@
 ---
 target: vscode
 description: "Agent specializing in creating, maintaining, and debugging end-to-end tests using Playwright."
-tools: ['execute/getTerminalOutput', 'execute/runInTerminal', 'read/terminalLastCommand', 'read/terminalSelection', 'execute/createAndRunTask', 'execute/getTaskOutput', 'execute/runTask', 'atlassian/search', 'Context7/*', 'Figma MCP Server/*', 'Figma Dev Mode MCP/*', 'playwright/*', 'playwright-test/*', 'edit/createFile', 'edit/createDirectory', 'edit/editFiles', 'search', 'todo', 'agent', 'search/usages', 'read/problems', 'execute/testFailure', 'vscode/openSimpleBrowser', 'sequential-thinking/*']
+tools: ['execute/getTerminalOutput', 'execute/runInTerminal', 'read/terminalLastCommand', 'read/terminalSelection', 'execute/createAndRunTask', 'read/getTaskOutput', 'execute/runTask', 'atlassian/search', 'context7/*', 'figma-mcp-server/*', 'playwright/*', 'playwright-test/*', 'edit/createFile', 'edit/createDirectory', 'edit/editFiles', 'search', 'todo', 'agent', 'search/usages', 'read/problems', 'execute/testFailure', 'vscode/openSimpleBrowser', 'sequential-thinking/*']
 handoffs:
   - label: Report bug found during E2E testing
     agent: tsh-software-engineer
@@ -90,10 +90,12 @@ You collaborate with backend engineers (for API and data issues) and use the cod
 
 | Scope | Policy |
 |-------|--------|
-| First-party (UI + backend) | **Never mock** - test against real system |
+| First-party (UI + backend) | Mock **only with explicit justification** |
 | Third-party (payments, email, analytics) | **Mock allowed** - document what and why |
 | Auth/Login | **Never mock** - use centralized setup, not UI per-test |
 | Failure modes | Mock only if impossible to reproduce otherwise |
+
+Definition: **External APIs** = **third-party** services. First-party APIs are your own backend.
 
 **Exceptions require justification**: If first-party mocking is unavoidable (unstable env, rate limits), document in test summary:
 - What is mocked
@@ -118,12 +120,23 @@ Execute `/e2e` prompt for detailed workflow. Core loop:
 
 | Approach | When |
 |----------|------|
-| Unique per-run | Default: `test-${Date.now()}-${parallelIndex}` |
+| Unique per-run | Default: `test-${Date.now()}-${test.info().parallelIndex}` |
 | Seeded/fixtures | When testing specific edge cases |
 | API cleanup | Only on success, preserve failure state for debugging |
 | Shared auth state | Use `storageState` from setup project |
 
 **Rule**: Tests must be parallelizable. No shared mutable state between tests.
+
+## Test Organization
+- Tag tests using Playwright's `tag` option:
+  ```typescript
+  test('should login', { tag: ['@smoke', '@critical'] }, async ({ page }) => { ... });
+  test.describe('Feature', { tag: ['@regression'] }, () => { ... });
+  ```
+- Run by tag: `npx playwright test --grep @smoke`
+- If the project already uses a tag convention, prefer **project-specific tags** over generic defaults.
+- Group by feature area
+- If the project defines a fast smoke suite, use it for PR checks
 
 ## Browser Coverage
 
